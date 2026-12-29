@@ -1,0 +1,39 @@
+{
+  "initial": {"type":"snapshot","settings":{"sensitivity":50,"smoothing":35,"hue":168,"brightness":85,"source":"system"}},
+  "patch": {"type":"patch","settings":{"sensitivity":72}},
+  "accepted": {"type":"snapshot","settings":{"sensitivity":72,"smoothing":35,"hue":168,"brightness":85,"source":"system"}},
+  "error": {"type":"error","code":"invalid_value"},
+  "ping": {"type":"ping"},
+  "pong": {"type":"pong"},
+  "invalid": [
+    [{"type":"patch","settings":{"unknown":1}}, "unknown_field"],
+    [{"type":"patch","settings":{"source":"mic"}}, "unknown_field"],
+    [{"type":"patch","settings":{"brightness":42,"smoothing":101}}, "invalid_value"],
+    [{"type":"patch","settings":{"sensitivity":"20"}}, "invalid_value"],
+    [{"type":"patch","settings":{"hue":-1}}, "invalid_value"],
+    [{"type":"patch","settings":{"hue":360}}, "invalid_value"],
+    [{"type":"patch","settings":{"sensitivity":null}}, "invalid_value"],
+    [{"type":"patch","settings":{"smoothing":false}}, "invalid_value"],
+    [{"type":"patch","settings":{"brightness":42.5}}, "invalid_value"],
+    [{"type":"patch","settings":{}}, "invalid_message"],
+    [{"type":"patch","settings":{"sensitivity":60},"unexpected":true}, "invalid_message"],
+    [{"type":"snapshot","settings":{"sensitivity":42}}, "invalid_message"]
+  ],
+  "invalidSnapshots": [
+    {"type":"patch","settings":{"sensitivity":50,"smoothing":35,"hue":168,"brightness":85,"source":"system"}},
+    {"type":"snapshot","settings":{"sensitivity":50,"smoothing":35,"hue":168,"source":"system"}},
+    {"type":"snapshot","settings":{"sensitivity":"50","smoothing":35,"hue":168,"brightness":85,"source":"system"}},
+    {"type":"snapshot","settings":{"sensitivity":50,"smoothing":35,"hue":360,"brightness":85,"source":"system"}},
+    {"type":"snapshot","settings":{"sensitivity":50,"smoothing":35,"hue":168,"brightness":85,"source":"remote"}}
+  ],
+  "simultaneous": {
+    "browser": {"type":"patch","settings":{"sensitivity":60,"brightness":70}},
+    "phone": {"type":"patch","settings":{"sensitivity":45,"hue":359}},
+    "accepted": {"type":"snapshot","settings":{"sensitivity":45,"smoothing":35,"hue":359,"brightness":70,"source":"system"}}
+  },
+  "reconnect": {
+    "before": {"type":"snapshot","settings":{"sensitivity":77,"smoothing":35,"hue":168,"brightness":85,"source":"system"}},
+    "otherController": {"type":"patch","settings":{"sensitivity":63}},
+    "after": {"type":"snapshot","settings":{"sensitivity":63,"smoothing":35,"hue":168,"brightness":85,"source":"system"}}
+  }
+}

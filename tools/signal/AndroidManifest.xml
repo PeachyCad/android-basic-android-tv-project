@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.peachycad.signal">
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <application android:label="Lumositty test signal" android:allowAudioPlaybackCapture="true">
+        <service android:name=".Signal$Player" android:foregroundServiceType="mediaPlayback" android:exported="false"/>
+        <activity android:name=".Signal" android:exported="true" android:theme="@android:style/Theme.NoDisplay"/>
+    </application>
+</manifest>

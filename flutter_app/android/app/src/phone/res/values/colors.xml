@@ -1,0 +1,8 @@
+<resources>
+    <color name="zxing_possible_result_points">#c0ffffff</color>
+    <color name="zxing_viewfinder_laser">#fff6f6f6</color>
+    <style name="LumosittyScanner" parent="zxing_CaptureTheme">
+        <item name="zxing_possible_result_points">@color/zxing_possible_result_points</item>
+        <item name="zxing_viewfinder_laser">@color/zxing_viewfinder_laser</item>
+    </style>
+</resources>

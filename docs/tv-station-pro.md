@@ -14,7 +14,13 @@
 
 ## Подготовка
 
-Из корня проекта выполнить `tools/tv-stand/build.sh`. Нужны JDK 21, Android SDK Platform 36, Build Tools 36.0.0, platform-tools, zip, shasum и стандартный отладочный ключ Android в `~/.android/debug.keystore`. Указать ANDROID_HOME либо добавить adb в PATH. Сценарий проверяет подписи, совпадение сертификатов, идентификатора пакета и ожидаемые коды версий. В каталоге `tools/tv-stand/out` выполнить `shasum -a 256 -c SHA256SUMS`. Для всего прогона использовать одну пару APK.
+Для проверки приложения скачайте [Lumositty 1.0.2](https://github.com/PeachyCad/android-basic-android-tv-project/releases/tag/v1.0.2).
+
+[APK для ТВ](https://github.com/PeachyCad/android-basic-android-tv-project/releases/download/v1.0.2/app-tv-release.apk) · [APK для смартфона](https://github.com/PeachyCad/android-basic-android-tv-project/releases/download/v1.0.2/app-phone-release.apk) · [SHA256SUMS](https://github.com/PeachyCad/android-basic-android-tv-project/releases/download/v1.0.2/SHA256SUMS)
+
+Для проверки обновления нужен отдельный стендовый пакет в двух версиях. Он собирается из исходников и не входит в релиз.
+
+Из корня проекта выполнить `tools/tv-stand/build.sh`. Нужны JDK 21, Android SDK Platform 36, Build Tools 36.0.0, platform-tools, zip, shasum и стандартный отладочный ключ Android. Указать ANDROID_HOME либо добавить adb в PATH. Сценарий проверяет подписи, совпадение сертификатов, идентификатора пакета и ожидаемые коды версий. В каталоге `tools/tv-stand/out` выполнить `shasum -a 256 -c SHA256SUMS`. Для всего прогона использовать одну пару APK.
 
 ## Выбор канала установки
 
@@ -48,6 +54,6 @@ adb -s "$TV" shell dumpsys package dev.peachycad.tvstand | grep -E 'versionCode|
 
 ## Предварительная проверка
 
-На временном эмуляторе Android 14 (API 34) успешно установлены 1.0 и поверх неё 1.1. Дата первой установки и маркер первого запуска сохранились. После 15 секунд MediaProjection и служба завершились. Эмулятор работал без аудио. Проверка реального ТВ остаётся открытой.
+На временном эмуляторе Android 14 (API 34) успешно установлены 1.0 и поверх неё 1.1. Дата первой установки и маркер первого запуска сохранились. После 15 секунд MediaProjection и служба завершились. Эмулятор работал без аудио. На эмуляторе планшета API 36 дополнительно проверено обновление стенда с 1.0 до 1.1. Код первого запуска остался 1. Проверка реального ТВ остаётся открытой.
 
-[Обзор проекта](../README.md) · [Доска проекта](https://github.com/users/PeachyCad/projects/3/views/1)
+[Обзор проекта](../README.md) · [Задачи проекта](https://github.com/PeachyCad/android-basic-android-tv-project/issues)
